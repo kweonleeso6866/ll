@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status Graph | Korean Marriage Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="graph-page">
+    <header class="site-header">
+        <div class="logo"><a href="index.html">STATUS</a></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="graph.html" class="active">Status Check</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="dress.html">Style</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="graph-container">
+        <aside class="sidebar">
+            <div class="input-box">
+                <h2>INPUT DATA</h2>
+                <form id="statusForm">
+                    <div class="form-group">
+                        <label for="age">AGE</label>
+                        <input type="number" id="age" min="20" max="60" placeholder="e.g. 32" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="height">HEIGHT (cm)</label>
+                        <input type="number" id="height" min="140" max="200" placeholder="e.g. 175" required>
+                    </div>
+                    <button type="submit" class="cta-button">CHECK</button>
+                </form>
+            </div>
+            <div class="info-box">
+                <p>Enter your details to see your position relative to the market average.</p>
+            </div>
+        </aside>
+
+        <section class="graph-area">
+            <!-- Top Axis (Height) - Blue -->
+            <div class="axis-top">
+                <div class="axis-label blue-box">HEIGHT (cm)</div>
+                <div class="axis-line blue-line"></div>
+                <div class="axis-ticks top-ticks">
+                    <span>150</span><span>160</span><span>170</span><span>180</span><span>190</span>
+                </div>
+            </div>
+
+            <!-- Right Axis (Age) - Yellow -->
+            <div class="axis-right">
+                <div class="axis-label yellow-box">AGE</div>
+                <div class="axis-line yellow-line"></div>
+                <div class="axis-ticks right-ticks">
+                    <span>20</span><span>30</span><span>40</span><span>50</span><span>60</span>
+                </div>
+            </div>
+
+            <!-- The Plot -->
+            <div id="scatterPlot" class="scatter-plot">
+                <!-- Dots will be injected here by JS -->
+                <div class="grid-lines">
+                    <div class="mid-line-x"></div>
+                    <div class="mid-line-y"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="graph.js"></script>
+</body>
+
+</html>
